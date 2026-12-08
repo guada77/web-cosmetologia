@@ -1,0 +1,496 @@
+/* =============================================================
+   Valeria Torres · Cosmetología y Masajes — styles.css
+   Complementa Tailwind (CDN) con componentes propios y detalles
+   de animación/scroll que no conviene repetir en el HTML.
+   ============================================================= */
+
+:root {
+  --hueso: #faf8f5;
+  --arena: #ede6dc;
+  --oro: #c0977b;
+  --oro-fuerte: #875a42;
+  --whatsapp: #0e7c66;
+  --carbon: #2d2d2d;
+}
+
+/* ---------- Base ---------- */
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: var(--hueso);
+  color: var(--carbon);
+}
+
+::selection {
+  background-color: var(--oro-fuerte);
+  color: #fff;
+}
+
+/* ---------- Navegación ---------- */
+
+.nav-link {
+  position: relative;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgb(45 45 45 / 0.72);
+  transition: color 0.2s ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--oro);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.28s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--carbon);
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.nav-link-movil {
+  display: block;
+  border-radius: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: rgb(45 45 45 / 0.8);
+  transition: background-color 0.2s ease;
+}
+
+.nav-link-movil:hover,
+.nav-link-movil:focus-visible {
+  background-color: var(--arena);
+  color: var(--carbon);
+}
+
+/* ---------- Botones ---------- */
+
+.btn-principal,
+.btn-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.85rem 1.75rem;
+  font-size: 0.925rem;
+  font-weight: 600;
+  text-align: center;
+  transition: all 0.25s ease;
+}
+
+.btn-principal {
+  background-color: var(--oro-fuerte);
+  color: #fff;
+  box-shadow: 0 12px 26px -14px rgb(135 90 66 / 0.9);
+}
+
+.btn-principal:hover {
+  background-color: var(--carbon);
+  transform: translateY(-2px);
+}
+
+.btn-secundario {
+  border: 1px solid rgb(45 45 45 / 0.22);
+  color: var(--carbon);
+  background-color: transparent;
+}
+
+.btn-secundario:hover {
+  border-color: var(--oro-fuerte);
+  color: var(--oro-fuerte);
+  transform: translateY(-2px);
+}
+
+.btn-principal:focus-visible,
+.btn-secundario:focus-visible,
+.chip:focus-visible {
+  outline: 2px solid var(--oro-fuerte);
+  outline-offset: 3px;
+}
+
+/* ---------- Chips de preguntas rápidas ---------- */
+
+.chip {
+  border-radius: 999px;
+  border: 1px solid rgb(45 45 45 / 0.16);
+  background-color: rgb(250 248 245 / 0.85);
+  padding: 0.55rem 1rem;
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: rgb(45 45 45 / 0.8);
+  text-align: left;
+  transition: all 0.22s ease;
+}
+
+.chip:hover {
+  border-color: var(--oro-fuerte);
+  background-color: #fff;
+  color: var(--carbon);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px -16px rgb(45 45 45 / 0.6);
+}
+
+.chip[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---------- Tipografía auxiliar ---------- */
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--oro-fuerte);
+}
+
+/* ---------- Animaciones de entrada ---------- */
+
+.animacion-entrada {
+  animation: subir 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animacion-entrada--retraso {
+  animation-delay: 0.15s;
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Skeleton de tarjetas ---------- */
+
+.skeleton {
+  border-radius: 1rem;
+  background: linear-gradient(100deg, var(--arena) 30%, #f5f1ea 50%, var(--arena) 70%);
+  background-size: 200% 100%;
+  animation: brillo 1.3s ease-in-out infinite;
+}
+
+@keyframes brillo {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ---------- Chat ---------- */
+
+.chat-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(192 151 123 / 0.5) transparent;
+}
+
+.chat-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb {
+  background-color: rgb(192 151 123 / 0.45);
+  border-radius: 999px;
+}
+
+.mensaje {
+  display: flex;
+  animation: aparecer 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  max-width: 88%;
+}
+
+.mensaje--usuario {
+  align-self: flex-end;
+  justify-content: flex-end;
+}
+
+.mensaje--ia {
+  align-self: flex-start;
+}
+
+.mensaje__burbuja {
+  border-radius: 1.15rem;
+  padding: 0.7rem 0.95rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.mensaje--usuario .mensaje__burbuja {
+  background-color: var(--oro-fuerte);
+  color: #fff;
+  border-bottom-right-radius: 0.35rem;
+}
+
+.mensaje--ia .mensaje__burbuja {
+  background-color: #fff;
+  color: var(--carbon);
+  border: 1px solid rgb(45 45 45 / 0.07);
+  border-bottom-left-radius: 0.35rem;
+  box-shadow: 0 10px 26px -22px rgb(45 45 45 / 0.7);
+}
+
+/* Markdown renderizado dentro del chat */
+
+.mensaje__burbuja p + p {
+  margin-top: 0.55rem;
+}
+
+.mensaje__burbuja strong {
+  font-weight: 700;
+}
+
+.mensaje__burbuja ul,
+.mensaje__burbuja ol {
+  margin-top: 0.5rem;
+  padding-left: 1.15rem;
+}
+
+.mensaje__burbuja ul {
+  list-style: disc;
+}
+
+.mensaje__burbuja ol {
+  list-style: decimal;
+}
+
+.mensaje__burbuja li {
+  margin-top: 0.25rem;
+}
+
+.mensaje__burbuja li::marker {
+  color: var(--oro);
+}
+
+.mensaje__titulo {
+  font-weight: 700;
+  margin-top: 0.6rem;
+}
+
+.mensaje__burbuja a {
+  color: var(--oro-fuerte);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Link de WhatsApp dentro de la respuesta de la IA: botón verde con ícono */
+.mensaje__burbuja a.whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+  border-radius: 999px;
+  background-color: var(--whatsapp);
+  color: #fff;
+  padding: 0.6rem 1.15rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 14px 26px -14px rgb(14 124 102 / 0.85);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.mensaje__burbuja a.whatsapp:hover {
+  background-color: #0a6653;
+  transform: translateY(-1px);
+}
+
+.mensaje__burbuja a.whatsapp:focus-visible {
+  outline: 2px solid var(--oro-fuerte);
+  outline-offset: 3px;
+}
+
+.whatsapp__icono {
+  flex-shrink: 0;
+}
+
+/* Indicador de "escribiendo" */
+
+.escribiendo {
+  display: flex;
+  align-self: flex-start;
+  gap: 5px;
+  border-radius: 1.15rem;
+  border-bottom-left-radius: 0.35rem;
+  background-color: #fff;
+  border: 1px solid rgb(45 45 45 / 0.07);
+  padding: 0.85rem 1rem;
+}
+
+.escribiendo span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: rgb(135 90 66 / 0.7);
+  animation: puntero 1.2s infinite ease-in-out;
+}
+
+.escribiendo span:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.escribiendo span:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+@keyframes puntero {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Tarjetas de tratamiento ---------- */
+
+.tarjeta-tratamiento {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background-color: #fff;
+  box-shadow: 0 14px 40px -30px rgb(45 45 45 / 0.75);
+  outline: 1px solid rgb(45 45 45 / 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tarjeta-tratamiento:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 28px 50px -30px rgb(45 45 45 / 0.55);
+}
+
+.tarjeta-tratamiento__imagen {
+  overflow: hidden;
+  background-color: var(--arena);
+  aspect-ratio: 4 / 3;
+}
+
+.tarjeta-tratamiento__imagen img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+
+.tarjeta-tratamiento:hover .tarjeta-tratamiento__imagen img {
+  transform: scale(1.06);
+}
+
+.tarjeta-tratamiento__beneficio {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: rgb(45 45 45 / 0.72);
+}
+
+/* ---------- Botón flotante al chat ---------- */
+
+.boton-flotante {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 999px;
+  background-color: var(--whatsapp);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 18px 34px -14px rgb(14 124 102 / 0.75);
+  transition: transform 0.25s ease, opacity 0.25s ease, background-color 0.2s ease;
+  animation: aparecer 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.boton-flotante:hover {
+  background-color: #0a6653;
+  transform: translateY(-3px) scale(1.04);
+}
+
+.boton-flotante:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+.boton-flotante:focus-visible {
+  outline: 2px solid var(--oro-fuerte);
+  outline-offset: 3px;
+}
+
+/* Oculto mientras el chat esté a la vista */
+.boton-flotante--oculto {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(14px) scale(0.9);
+}
+
+/* ---------- Utilidades ---------- */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

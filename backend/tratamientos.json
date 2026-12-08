@@ -1,0 +1,161 @@
+[
+  {
+    "id": "limpieza-facial-profunda",
+    "nombre": "Limpieza Facial Profunda",
+    "descripcion_corta": "Higiene facial completa con exfoliación, extracción de poros e hidratación para renovar la piel y devolverle luminosidad.",
+    "beneficios": [
+      "Descongestiona y afina los poros",
+      "Elimina puntos negros y células muertas",
+      "Unifica el tono y mejora la textura",
+      "Previene brotes y rebrotes de acné leve",
+      "Deja la piel suave, limpia y luminosa"
+    ],
+    "duracion": "45 a 60 minutos",
+    "precio_estimado": "$20.000",
+    "contraindicaciones": [
+      "Acné inflamatorio activo o lesiones abiertas en la zona",
+      "Dermatitis, rosácea o psoriasis en crisis",
+      "Uso reciente de isotretinoína (retinoides orales)",
+      "Heridas, quemaduras o infecciones cutáneas en el rostro"
+    ],
+    "cuidados_post": [
+      "Usar protector solar SPF 50 y evitar el sol directo 48 horas",
+      "No maquillar la piel durante las primeras 12 horas",
+      "Hidratar con productos suaves, sin alcohol ni fragancia",
+      "No exfoliar ni usar ácidos durante 5 días",
+      "Evitar sauna, vapor y ejercicio intenso el mismo día"
+    ],
+    "imagen_placeholder": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "dermaplaning",
+    "nombre": "Dermaplaning",
+    "descripcion_corta": "Exfoliación mecánica con bisturí quirúrgico que retira el vello fino facial y la capa superficial de células muertas, sin químicos.",
+    "beneficios": [
+      "Suaviza líneas finas y arrugas superficiales",
+      "Mejora la absorción de cremas y sueros",
+      "Elimina el vello facial (velus) sin irritación",
+      "Aporta luminosidad y uniformidad inmediatas"
+    ],
+    "duracion": "30 a 45 minutos",
+    "precio_estimado": "$16.000",
+    "contraindicaciones": [
+      "Acné activo, puntos inflamados o piel con lesiones",
+      "Rosácea, dermatitis o psoriasis en la zona a tratar",
+      "Uso reciente de retinoides o exfoliantes fuertes",
+      "Heridas abiertas o quemaduras solares en reparación"
+    ],
+    "cuidados_post": [
+      "Protector solar SPF 50 todos los días, sin excepción",
+      "No usar ácidos ni retinoides durante 5 a 7 días",
+      "Hidratar la piel en los días siguientes con productos neutros",
+      "Evitar el sol directo y las cabinas de bronceado una semana"
+    ],
+    "imagen_placeholder": "https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "peeling-quimico-suave",
+    "nombre": "Peeling Químico Suave",
+    "descripcion_corta": "Aplicación de ácidos en concentración baja (glicólico, mandélico o láctico) para renovar la piel de forma progresiva y segura.",
+    "beneficios": [
+      "Estimula la renovación celular de forma gradual",
+      "Atenúa manchas superficiales y marcas de acné",
+      "Mejora la textura y la luminosidad",
+      "Refina poros y suaviza el tono con el tiempo"
+    ],
+    "duracion": "30 minutos más 10 minutos de observación",
+    "precio_estimado": "$24.000",
+    "contraindicaciones": [
+      "Embarazo o lactancia",
+      "Piel muy sensible, dermatitis o eccema activo",
+      "Uso reciente de retinoides o exfoliantes fuertes",
+      "Infecciones activas en la zona (herpes, bacterias)",
+      "Alergia conocida a alguno de los ácidos a aplicar"
+    ],
+    "cuidados_post": [
+      "Protección solar estricta: SPF 50 cada 3 horas si hay exposición",
+      "No rascar ni desprender costritas o descamaciones",
+      "Hidratar con calma y no usar exfoliantes durante 7 días",
+      "Evitar calor intenso (sauna, pileta, gimnasio) 48 horas"
+    ],
+    "imagen_placeholder": "https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "hidratacion-acido-hialuronico",
+    "nombre": "Hidratación con Ácido Hialurónico",
+    "descripcion_corta": "Tratamiento facial con ácido hialurónico de bajo peso molecular penetrado de forma asistida para reponer agua y mejorar la elasticidad.",
+    "beneficios": [
+      "Hidratación profunda y duradera",
+      "Rellena líneas finas por deshidratación",
+      "Mejora la elasticidad y la firmeza",
+      "Deja la piel jugosa, tersa y luminosa"
+    ],
+    "duracion": "40 minutos",
+    "precio_estimado": "$28.000",
+    "contraindicaciones": [
+      "Infecciones o inflamaciones activas en la zona",
+      "Alergia conocida a ácido hialurónico",
+      "Enfermedades autoinmunes en actividad",
+      "Embarazo: consultar antes con el profesional"
+    ],
+    "cuidados_post": [
+      "No masajear ni frotar la zona durante las primeras 6 horas",
+      "Mantener buena hidratación oral (tomar agua durante el día)",
+      "Postergar el maquillaje hasta pasadas las 12 horas",
+      "Usar protector solar y evitar el calor extremo ese día"
+    ],
+    "imagen_placeholder": "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "radiofrecuencia-facial",
+    "nombre": "Radiofrecuencia Facial",
+    "descripcion_corta": "Tecnología que calienta de forma controlada las capas profundas de la piel para estimular la producción natural de colágeno y elastina.",
+    "beneficios": [
+      "Mejora la flacidez leve a moderada",
+      "Estimula la producción de colágeno de forma progresiva",
+      "Afina el contorno facial y la mandíbula",
+      "Sin tiempo de recuperación: se retoma la rutina al instante"
+    ],
+    "duracion": "45 a 60 minutos",
+    "precio_estimado": "$32.000",
+    "contraindicaciones": [
+      "Implantes metálicos en la zona (marcapasos, placas, tornillos)",
+      "Embarazo",
+      "Fiebre, infecciones o enfermedades autoinmunes en actividad",
+      "Lesiones cutáneas abiertas en el rostro",
+      "Rellenos o botox realizados en las últimas 48 horas"
+    ],
+    "cuidados_post": [
+      "Hidratar y proteger la piel del sol con SPF 50",
+      "Evitar compresas calientes, sauna y vapor durante 24 horas",
+      "Es normal un leve enrojecimiento transitorio después de la sesión",
+      "Ese día no usar ácidos ni retinoides en la rutina"
+    ],
+    "imagen_placeholder": "https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "tratamiento-anti-age",
+    "nombre": "Tratamiento Anti-Age",
+    "descripcion_corta": "Protocolo personalizado que combina limpieza, activos revitalizantes, masaje reafirmante y protección para combatir los signos del tiempo.",
+    "beneficios": [
+      "Reduce la apariencia de líneas finas",
+      "Mejora la luminosidad y la firmeza",
+      "Unifica el tono de la piel",
+      "Aporta un ritual de bienestar y relajación"
+    ],
+    "duracion": "60 minutos",
+    "precio_estimado": "$35.000",
+    "contraindicaciones": [
+      "Procesos inflamatorios o infecciosos activos en la zona",
+      "Alergia a alguno de los activos que se vayan a utilizar",
+      "Infecciones cutáneas o lesiones abiertas en el rostro"
+    ],
+    "cuidados_post": [
+      "Protector solar diario: es la base del mantenimiento del resultado",
+      "Mantener la rutina de hidratación mañana y noche",
+      "Evitar la exposición solar prolongada en las semanas siguientes",
+      "Completar el cronograma de sesiones recomendado por el gabinete"
+    ],
+    "imagen_placeholder": "https://images.unsplash.com/photo-1519824145371-296894a0daa9?auto=format&fit=crop&w=800&q=80"
+  }
+]

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Valeria Torres · Cosmetología y Masajes — tratamientos faciales personalizados, masajes y asistente virtual. Reservá tu turno por WhatsApp.">
+  <title>Valeria Torres · Cosmetología y Masajes</title>
+
+  <!-- Favicon (logo VT) -->
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            hueso: '#FAF8F5',
+            arena: '#EDE6DC',
+            // oro: color de marca, tomado del logo (rosa dorado / cobre).
+            // `oro` va en decoración y sobre fondo oscuro; `oro-fuerte` en
+            // texto y botones, que cumplen contraste AA (4.5:1) sobre claro.
+            oro: {
+              DEFAULT: '#C0977B',
+              fuerte: '#875A42',
+            },
+            // verde WhatsApp: reservar turnos (contraste AA con texto blanco)
+            whatsapp: '#0E7C66',
+            carbon: '#2D2D2D',
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-hueso font-sans text-carbon antialiased">
+
+  <!-- ============================================================
+       NAVBAR
+       ============================================================ -->
+  <header class="sticky top-0 z-50 border-b border-black/5 bg-hueso/90 backdrop-blur-md">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <!-- Marca -->
+      <a href="#inicio" class="flex items-center gap-2.5" aria-label="Valeria Torres Cosmetología · Masajes — inicio">
+        <img src="assets/logo.png" alt="" width="44" height="44" class="h-11 w-11 shrink-0">
+        <span class="leading-none">
+          <span class="block font-display text-lg font-semibold tracking-tight">Valeria Torres</span>
+          <span class="block text-[10px] font-medium uppercase tracking-[0.22em] text-carbon/70">Cosmetología · Masajes</span>
+        </span>
+      </a>
+
+      <!-- Enlaces (desktop) -->
+      <div class="hidden items-center gap-8 md:flex">
+        <a href="#tratamientos" class="nav-link">Tratamientos</a>
+        <a href="#asistente" class="nav-link">Asistente IA</a>
+        <a href="#contacto" class="nav-link">Contacto</a>
+      </div>
+
+      <!-- Botón WhatsApp (desktop) -->
+      <!-- Reemplazar el número si cambia el del gabinete -->
+      <a href="https://wa.me/5492995818757?text=Hola!%20Vengo%20de%20la%20web%20y%20me%20gustar%C3%ADa%20coordinar%20un%20turno"
+         target="_blank" rel="noopener noreferrer"
+         class="hidden items-center gap-2 rounded-full bg-whatsapp px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0a6653] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oro-fuerte md:inline-flex">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47s1.06 2.87 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.13c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.05-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24Z"/>
+        </svg>
+        Reservar turno
+      </a>
+
+      <!-- Menú móvil -->
+      <button id="menu-toggle" type="button" class="grid h-10 w-10 place-items-center rounded-full text-carbon transition hover:bg-arena focus-visible:outline focus-visible:outline-2 focus-visible:outline-oro-fuerte md:hidden"
+              aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-mobile">
+        <svg id="icono-menu" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+        <svg id="icono-cerrar" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Menú móvil desplegable -->
+    <div id="menu-mobile" class="hidden border-t border-black/5 bg-hueso px-4 py-4 md:hidden">
+      <div class="flex flex-col gap-1">
+        <a href="#tratamientos" class="nav-link-movil">Tratamientos</a>
+        <a href="#asistente" class="nav-link-movil">Asistente IA</a>
+        <a href="#contacto" class="nav-link-movil">Contacto</a>
+        <a href="https://wa.me/5492995818757?text=Hola!%20Vengo%20de%20la%20web%20y%20me%20gustar%C3%ADa%20coordinar%20un%20turno"
+           target="_blank" rel="noopener noreferrer"
+           class="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-whatsapp px-5 py-3 text-sm font-semibold text-white">
+          Reservar turno por WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================================================
+         HERO
+         ============================================================ -->
+    <section id="inicio" class="relative overflow-hidden">
+      <!-- Decoración de fondo -->
+      <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-arena blur-2xl opacity-70" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -left-20 bottom-0 h-56 w-56 rounded-full bg-oro/15 blur-2xl" aria-hidden="true"></div>
+
+      <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-12 sm:px-6 md:grid-cols-2 md:gap-12 md:pb-24 md:pt-20">
+        <!-- Texto -->
+        <div class="animacion-entrada">
+          <span class="eyebrow">Cosmetología · Masajes</span>
+
+          <h1 class="mt-4 font-display text-4xl leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.35rem]">
+            Cuidado facial <span class="italic text-oro-fuerte">personalizado</span> para una piel que se nota
+          </h1>
+
+          <p class="mt-5 max-w-md text-base leading-relaxed text-carbon/70 sm:text-lg">
+            Tratamientos faciales y masajes diseñados según tu piel, tu objetivo y tu momento.
+            Manos expertas y una asistente de IA disponible las 24 horas para orientarte.
+          </p>
+
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="#tratamientos" class="btn-principal">Explorar Tratamientos</a>
+            <a href="#asistente" class="btn-secundario">Consultar con IA</a>
+          </div>
+
+          <ul class="mt-9 flex flex-wrap gap-x-6 gap-y-2 text-sm text-carbon/75">
+            <li class="flex items-center gap-2">
+              <svg class="h-4 w-4 text-oro-fuerte" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Diagnóstico de piel sin costo
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="h-4 w-4 text-oro-fuerte" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Protocolos a medida
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="h-4 w-4 text-oro-fuerte" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Asistente IA 24/7
+            </li>
+          </ul>
+        </div>
+
+        <!-- Imagen -->
+        <div class="relative animacion-entrada animacion-entrada--retraso">
+          <div class="overflow-hidden rounded-[1.75rem] bg-arena shadow-[0_30px_70px_-30px_rgba(45,45,45,0.45)]">
+            <img
+              src="https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&w=1200&q=80"
+              alt="Interior del gabinete: ambiente relajante con plantas y luz natural"
+              class="h-[300px] w-full object-cover sm:h-[400px] lg:h-[460px]"
+              width="1200" height="800" fetchpriority="high">
+          </div>
+
+          <!-- Badge flotante -->
+          <div class="absolute -bottom-5 left-4 flex items-center gap-3 rounded-2xl border border-black/5 bg-white px-4 py-3 shadow-lg sm:left-6">
+            <span class="grid h-9 w-9 place-items-center rounded-full bg-arena text-oro-fuerte">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>
+              </svg>
+            </span>
+            <span class="leading-tight">
+              <span class="block text-xs font-semibold text-carbon">Asistente IA</span>
+              <span class="block text-[11px] text-carbon/70">te responde al instante</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TRATAMIENTOS
+         ============================================================ -->
+    <section id="tratamientos" class="scroll-mt-20 border-t border-black/5 bg-white/60 py-16 md:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="max-w-2xl">
+          <span class="eyebrow">Nuestros servicios</span>
+          <h2 class="mt-3 font-display text-3xl tracking-tight sm:text-4xl">Nuestros Trabajos y Procedimientos</h2>
+          <p class="mt-4 text-carbon/70">
+            Cada ficha se carga en tiempo real desde nuestra base de tratamientos. Si querés saber
+            cuál te conviene, preguntale directo a la asistente.
+          </p>
+        </div>
+
+        <!-- Loading -->
+        <div id="tratamientos-grid" class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-live="polite"></div>
+
+        <!-- Error -->
+        <div id="tratamientos-error" class="mt-10 hidden">
+          <div class="mx-auto max-w-md rounded-2xl border border-carbon/10 bg-hueso p-8 text-center">
+            <p class="font-display text-xl">No pudimos cargar los tratamientos</p>
+            <p class="mt-2 text-sm text-carbon/75">
+              Verificá que el servidor esté disponible e intentá de nuevo en unos segundos.
+            </p>
+            <button id="tratamientos-reintentar" type="button" class="btn-principal mt-6">Reintentar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ASISTENTE VIRTUAL
+         ============================================================ -->
+    <section id="asistente" class="scroll-mt-20 bg-arena/70 py-16 md:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
+
+          <!-- Columna izquierda: explicación + chips -->
+          <div class="lg:col-span-5">
+            <span class="eyebrow">Asistente Virtual de Skincare</span>
+            <h2 class="mt-3 font-display text-3xl tracking-tight sm:text-4xl">
+              Tu asistente de belleza, disponible cuando quieras
+            </h2>
+            <p class="mt-4 leading-relaxed text-carbon/70">
+              Preguntale por beneficios, duración, precios y cuidados post-tratamiento. Te orienta
+              según tu objetivo y, cuando quieras reservar, te deriva directo a WhatsApp con el
+              mensaje listo.
+            </p>
+
+            <ul class="mt-6 space-y-3 text-sm text-carbon/75">
+              <li class="flex gap-3">
+                <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-oro/20 text-oro-fuerte">
+                  <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                Recomendaciones según tu tipo de piel y tu objetivo
+              </li>
+              <li class="flex gap-3">
+                <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-oro/20 text-oro-fuerte">
+                  <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                Información clara sobre precios, duración y contraindicaciones
+              </li>
+              <li class="flex gap-3">
+                <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-oro/20 text-oro-fuerte">
+                  <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                Reserva en un clic por WhatsApp, sin esperas
+              </li>
+            </ul>
+
+            <!-- Preguntas rápidas -->
+            <p class="mt-8 text-xs font-semibold uppercase tracking-[0.18em] text-carbon/75">Probá una pregunta rápida</p>
+            <div class="mt-3 flex flex-wrap gap-2.5">
+              <button type="button" class="chip" data-pregunta="¿Qué tratamiento me recomendás para piel seca?">¿Qué tratamiento me recomendás para piel seca?</button>
+              <button type="button" class="chip" data-pregunta="¿Cuáles son los precios?">¿Cuáles son los precios?</button>
+              <button type="button" class="chip" data-pregunta="¿Qué cuidados requiere el dermaplaning?">¿Qué cuidados requiere el dermaplaning?</button>
+              <button type="button" class="chip" data-pregunta="Quiero sacar un turno">Quiero sacar un turno</button>
+            </div>
+          </div>
+
+          <!-- Columna derecha: chat -->
+          <div class="lg:col-span-7">
+            <div class="overflow-hidden rounded-3xl bg-white shadow-[0_30px_70px_-35px_rgba(45,45,45,0.5)] ring-1 ring-black/5">
+              <!-- Header del chat -->
+              <div class="flex items-center gap-3 border-b border-black/5 bg-hueso px-5 py-4">
+                <span class="relative grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full bg-white ring-1 ring-black/5">
+                  <img src="assets/logo.png" alt="" width="40" height="40">
+                  <span class="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-white bg-emerald-400" aria-hidden="true"></span>
+                </span>
+                <div class="leading-tight">
+                  <p class="text-sm font-semibold">Asistente VT</p>
+                  <p class="text-xs text-carbon/70">En línea · responde al instante</p>
+                </div>
+                <span class="ml-auto hidden rounded-full bg-arena px-3 py-1 text-[11px] font-medium text-carbon/75 sm:block">
+                  Impulsada por IA
+                </span>
+              </div>
+
+              <!-- Mensajes -->
+              <div id="chat-messages" class="flex h-[420px] flex-col gap-4 overflow-y-auto px-5 py-5 chat-scroll" aria-live="polite" aria-label="Conversación con la asistente"></div>
+
+              <!-- Formulario -->
+              <form id="chat-form" class="flex items-end gap-3 border-t border-black/5 bg-hueso/60 px-4 py-4">
+                <label for="chat-input" class="sr-only">Escribí tu consulta</label>
+                <textarea id="chat-input" name="mensaje" rows="1" maxlength="2000"
+                          placeholder="Escribí tu consulta…"
+                          class="max-h-28 min-h-[46px] flex-1 resize-none rounded-2xl border border-black/10 bg-white px-4 py-3 text-sm leading-relaxed placeholder:text-carbon/60 focus:border-oro-fuerte focus:outline-none focus:ring-2 focus:ring-oro/25"></textarea>
+                <button id="chat-enviar" type="submit"
+                        class="grid h-[46px] w-[46px] shrink-0 place-items-center rounded-2xl bg-oro-fuerte text-white transition hover:bg-carbon disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oro-fuerte"
+                        aria-label="Enviar mensaje">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m4 12 16-8-6 8 6 8-16-8Z"/>
+                  </svg>
+                </button>
+              </form>
+            </div>
+
+            <p class="mt-3 px-1 text-xs leading-relaxed text-carbon/75">
+              La asistente responde con base en la información de nuestros tratamientos y no brinda
+              diagnósticos médicos. La disponibilidad real de turnos se coordina por WhatsApp.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer id="contacto" class="scroll-mt-20 bg-carbon text-hueso">
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3 md:gap-8">
+
+      <!-- Marca -->
+      <div>
+        <div class="flex items-center gap-2.5">
+          <img src="assets/logo.png" alt="" width="44" height="44" class="h-11 w-11 shrink-0">
+          <span class="leading-none">
+            <span class="block font-display text-lg font-semibold">Valeria Torres</span>
+            <span class="block text-[10px] uppercase tracking-[0.22em] text-hueso/55">Cosmetología · Masajes</span>
+          </span>
+        </div>
+        <p class="mt-4 max-w-xs text-sm leading-relaxed text-hueso/65">
+          Cosmetología y masajes con Valeria Torres: tratamientos faciales
+          personalizados, manos expertas y atención cálida.
+        </p>
+        <a href="https://wa.me/5492995818757?text=Hola!%20Vengo%20de%20la%20web%20y%20me%20gustar%C3%ADa%20coordinar%20un%20turno"
+           target="_blank" rel="noopener noreferrer"
+           class="mt-5 inline-flex items-center gap-2 rounded-full bg-whatsapp px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-hueso hover:text-carbon">
+          Escribinos por WhatsApp
+        </a>
+      </div>
+
+      <!-- Contacto (sin dirección ni email: solo redes) -->
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-hueso/65">Contacto</h3>
+        <ul class="mt-4 space-y-4 text-sm">
+          <li>
+            <a href="https://www.instagram.com/vtcosmetologiay/" target="_blank" rel="noopener noreferrer"
+               class="group flex items-center gap-3 text-hueso/75 transition hover:text-hueso">
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/10 text-oro transition group-hover:bg-white/15">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5"/>
+                  <circle cx="12" cy="12" r="4"/>
+                  <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/>
+                </svg>
+              </span>
+              <span class="leading-tight">
+                <span class="block font-medium text-hueso">@vtcosmetologiay</span>
+                <span class="block text-xs text-hueso/65">Seguinos en Instagram</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="https://wa.me/5492995818757?text=Hola!%20Vengo%20de%20la%20web%20y%20me%20gustar%C3%ADa%20coordinar%20un%20turno"
+               target="_blank" rel="noopener noreferrer"
+               class="group flex items-center gap-3 text-hueso/75 transition hover:text-hueso">
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/10 text-oro transition group-hover:bg-white/15">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47s1.06 2.87 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.13c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.05-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24Z"/>
+                </svg>
+              </span>
+              <span class="leading-tight">
+                <span class="block font-medium text-hueso">WhatsApp</span>
+                <span class="block text-xs text-hueso/65">Coordiná tu turno</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+        <p class="mt-5 text-sm text-hueso/75">
+          Atención solo con turno previo.
+        </p>
+      </div>
+
+      <!-- Horarios -->
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-hueso/65">Horarios de atención</h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-hueso/75">
+          <li class="flex items-center gap-3">
+            <svg class="h-4 w-4 shrink-0 text-oro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+            </svg>
+            Lunes a viernes · 9:00 a 19:00
+          </li>
+          <li class="flex items-center gap-3">
+            <svg class="h-4 w-4 shrink-0 text-oro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+            </svg>
+            Sábados · 9:00 a 14:00
+          </li>
+          <li class="flex items-center gap-3 text-hueso/65">
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+            </svg>
+            Domingos · cerrado
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 py-5 text-center text-xs text-hueso/65">
+      © <span id="anio">2026</span> Valeria Torres · Cosmetología y Masajes · Todos los derechos reservados
+    </div>
+  </footer>
+
+  <noscript>
+    <div style="position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#2D2D2D;color:#FAF8F5;padding:12px 20px;border-radius:999px;font-size:14px;">
+      Esta web necesita JavaScript para mostrar los tratamientos y el chat.
+    </div>
+  </noscript>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

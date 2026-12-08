@@ -1,0 +1,26 @@
+# Python / Backend
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# Entorno
+.env
+
+# Frontend (cuando lo armemos)
+node_modules/
+dist/
+.vite/
+*.local
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Carpetas personales (no suben al repo)
+diario-estudio/

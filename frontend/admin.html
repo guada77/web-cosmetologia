@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel de administración · Valeria Torres</title>
+  <meta name="description" content="Panel privado para administrar los tratamientos de Valeria Torres · Cosmetología y Masajes: precios, duraciones, descripciones, altas y bajas.">
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            hueso: '#FAF8F5',
+            arena: '#EDE6DC',
+            oro: { DEFAULT: '#C0977B', fuerte: '#875A42' },
+            whatsapp: '#0E7C66',
+            peligro: '#A63A2B',
+            carbon: '#2D2D2D',
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body { background-color: #FAF8F5; color: #2D2D2D; }
+
+    .campo { display: block; }
+    .campo > span {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgb(45 45 45 / 0.7);
+    }
+    .campo input,
+    .campo textarea {
+      display: block;
+      width: 100%;
+      margin-top: 0.35rem;
+      border-radius: 0.75rem;
+      border: 1px solid rgb(45 45 45 / 0.15);
+      background-color: #fff;
+      padding: 0.6rem 0.8rem;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #2D2D2D;
+    }
+    .campo textarea { resize: vertical; }
+    .campo input:focus,
+    .campo textarea:focus {
+      outline: none;
+      border-color: #875A42;
+      box-shadow: 0 0 0 3px rgb(135 90 66 / 0.16);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      border-radius: 999px;
+      padding: 0.65rem 1.4rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primario { background-color: #875A42; color: #fff; }
+    .btn-primario:hover:not(:disabled) { background-color: #2D2D2D; transform: translateY(-1px); }
+    .btn-suave { border: 1px solid rgb(45 45 45 / 0.2); color: #2D2D2D; background-color: transparent; }
+    .btn-suave:hover:not(:disabled) { background-color: #EDE6DC; }
+    .btn-peligro { background-color: #A63A2B; color: #fff; }
+    .btn-peligro:hover:not(:disabled) { background-color: #8A2F22; }
+    .btn-ghost-peligro { color: #A63A2B; font-size: 0.8rem; font-weight: 600; }
+    .btn-ghost-peligro:hover { text-decoration: underline; }
+
+    .btn:focus-visible,
+    .campo input:focus-visible + span { outline: 2px solid #875A42; outline-offset: 2px; }
+
+    .ficha {
+      border-radius: 1.25rem;
+      background-color: #fff;
+      padding: 1.25rem;
+      box-shadow: 0 14px 40px -32px rgb(45 45 45 / 0.8);
+      outline: 1px solid rgb(45 45 45 / 0.07);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 1.5rem;
+      transform: translate(-50%, 150%);
+      z-index: 60;
+      border-radius: 999px;
+      padding: 0.7rem 1.4rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #fff;
+      background-color: #2D2D2D;
+      box-shadow: 0 18px 34px -18px rgb(45 45 45 / 0.9);
+      opacity: 0;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      max-width: calc(100vw - 2rem);
+      text-align: center;
+    }
+    .toast--visible { transform: translate(-50%, 0); opacity: 1; }
+    .toast--ok { background-color: #0E7C66; }
+    .toast--error { background-color: #A63A2B; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased">
+
+  <!-- ============================================================
+       PANTALLA 1: INICIO DE SESIÓN
+       ============================================================ -->
+  <div id="pantalla-login" class="grid min-h-screen place-items-center px-4">
+    <div class="w-full max-w-sm rounded-3xl bg-white p-8 shadow-[0_30px_70px_-40px_rgba(45,45,45,0.6)] ring-1 ring-black/5">
+      <img src="assets/logo.png" alt="" width="72" height="72" class="mx-auto h-16 w-16">
+      <h1 class="mt-4 text-center font-display text-2xl font-semibold">Panel de administración</h1>
+      <p class="mt-1 text-center text-[11px] uppercase tracking-[0.18em] text-carbon/70">
+        Valeria Torres · Cosmetología y Masajes
+      </p>
+
+      <form id="form-login" class="mt-7 space-y-4">
+        <label class="campo">
+          <span>Clave de acceso</span>
+          <input id="login-clave" type="password" name="password" autocomplete="current-password"
+                 placeholder="Ingresá la clave del panel" required>
+        </label>
+        <p id="login-error" class="hidden rounded-xl bg-peligro/10 px-3 py-2 text-sm font-medium text-peligro"></p>
+        <button id="login-boton" type="submit" class="btn btn-primario w-full">Ingresar</button>
+      </form>
+
+      <a href="index.html" class="mt-6 block text-center text-sm text-carbon/65 hover:text-carbon">
+        ← Volver a la web
+      </a>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       PANTALLA 2: PANEL
+       ============================================================ -->
+  <div id="pantalla-panel" class="hidden min-h-screen">
+    <header class="sticky top-0 z-40 border-b border-black/5 bg-hueso/95 backdrop-blur-md">
+      <div class="mx-auto flex max-w-5xl items-center gap-3 px-4 py-3 sm:px-6">
+        <img src="assets/logo.png" alt="" width="40" height="40" class="h-10 w-10 shrink-0">
+        <div class="leading-tight">
+          <p class="font-display text-base font-semibold sm:text-lg">Panel de administración</p>
+          <p class="text-[10px] uppercase tracking-[0.18em] text-carbon/70">Tratamientos</p>
+        </div>
+        <div class="ml-auto flex items-center gap-2">
+          <a href="index.html" class="btn btn-suave hidden sm:inline-flex">Ver la web</a>
+          <button id="boton-salir" type="button" class="btn btn-suave">Salir</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+      <!-- Título + acciones -->
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 class="font-display text-2xl font-semibold sm:text-3xl">Tratamientos</h2>
+          <p class="mt-1 max-w-xl text-sm text-carbon/70">
+            Los cambios se guardan en <code class="rounded bg-arena px-1.5 py-0.5 text-xs">tratamientos.json</code>
+            y aparecen al instante en la web y en la asistente de IA.
+          </p>
+        </div>
+        <button id="boton-nuevo" type="button" class="btn btn-primario">+ Agregar tratamiento</button>
+      </div>
+
+      <!-- Estado de carga / error -->
+      <p id="lista-estado" class="mt-8 text-sm text-carbon/70">Cargando tratamientos…</p>
+
+      <!-- Formulario de alta -->
+      <form id="form-nuevo" class="ficha mt-6 hidden space-y-4">
+        <p class="font-display text-lg font-semibold">Nuevo tratamiento</p>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="campo sm:col-span-2">
+            <span>Nombre *</span>
+            <input name="nombre" required maxlength="120" placeholder="Ej.: Limpieza Facial Profunda">
+          </label>
+          <label class="campo">
+            <span>Precio</span>
+            <input name="precio_estimado" maxlength="40" placeholder="$20.000">
+          </label>
+          <label class="campo">
+            <span>Duración</span>
+            <input name="duracion" maxlength="80" placeholder="45 a 60 minutos">
+          </label>
+          <label class="campo sm:col-span-2">
+            <span>Descripción</span>
+            <textarea name="descripcion_corta" rows="2" maxlength="600" placeholder="Qué consiste el tratamiento"></textarea>
+          </label>
+          <label class="campo sm:col-span-2">
+            <span>Beneficios (uno por línea)</span>
+            <textarea name="beneficios" rows="3" placeholder="Descongestiona los poros&#10;Deja la piel luminosa"></textarea>
+          </label>
+          <label class="campo">
+            <span>Contraindicaciones (una por línea)</span>
+            <textarea name="contraindicaciones" rows="3"></textarea>
+          </label>
+          <label class="campo">
+            <span>Cuidados post (uno por línea)</span>
+            <textarea name="cuidados_post" rows="3"></textarea>
+          </label>
+          <label class="campo sm:col-span-2">
+            <span>Imagen (URL)</span>
+            <input name="imagen_placeholder" maxlength="600" placeholder="https://…">
+          </label>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="crear-boton" type="submit" class="btn btn-primario">Crear tratamiento</button>
+          <button id="cancelar-nuevo" type="button" class="btn btn-suave">Cancelar</button>
+        </div>
+      </form>
+
+      <!-- Lista -->
+      <div id="lista" class="mt-6 grid gap-5 md:grid-cols-2"></div>
+    </main>
+  </div>
+
+  <!-- Aviso flotante -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =============================================================
+       Panel de administración — lógica
+       · Login con ADMIN_PASSWORD -> token en localStorage
+       · GET/POST/PUT/DELETE /api/tratamientos contra el backend
+       ============================================================= */
+
+    const API = ''; // mismo dominio: rutas relativas (/api/...)
+    const CLAVE_TOKEN = 'vt-admin-token';
+    let token = localStorage.getItem(CLAVE_TOKEN) || '';
+
+    const $ = (selector) => document.querySelector(selector);
+
+    /* --------------------------- Helpers --------------------------- */
+
+    /** Escapa texto para insertarlo en HTML de forma segura. */
+    const esc = (texto) => String(texto ?? '').replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+    })[c]);
+
+    let relojToast;
+    function toast(mensaje, tipo = 'ok') {
+      const nodo = $('#toast');
+      nodo.textContent = mensaje;
+      nodo.className = `toast toast--visible toast--${tipo}`;
+      clearTimeout(relojToast);
+      relojToast = setTimeout(() => nodo.classList.remove('toast--visible'), 3200);
+    }
+
+    /** Llamada a la API con token. Errores -> Exception con mensaje humano. */
+    async function pedir(ruta, opciones = {}) {
+      let respuesta;
+      try {
+        respuesta = await fetch(API + ruta, {
+          ...opciones,
+          headers: {
+            'Content-Type': 'application/json',
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+            ...(opciones.headers || {}),
+          },
+        });
+      } catch {
+        throw new Error('No hay conexión con el servidor. Intentá de nuevo en unos segundos.');
+      }
+
+      const datos = await respuesta.json().catch(() => ({}));
+
+      if (respuesta.status === 401) {
+        if (token && ruta !== '/api/admin/login') salir(false);
+        throw new Error(typeof datos.detail === 'string' ? datos.detail : 'Sesión inválida.');
+      }
+      if (!respuesta.ok) {
+        throw new Error(typeof datos.detail === 'string' ? datos.detail : `Error ${respuesta.status}`);
+      }
+      return datos;
+    }
+
+    /* --------------------------- Sesión ---------------------------- */
+
+    function mostrarPanel() {
+      $('#pantalla-login').classList.add('hidden');
+      $('#pantalla-panel').classList.remove('hidden');
+      cargarLista();
+    }
+
+    function salir(aviso = true) {
+      localStorage.removeItem(CLAVE_TOKEN);
+      token = '';
+      $('#pantalla-panel').classList.add('hidden');
+      $('#pantalla-login').classList.remove('hidden');
+      $('#login-clave').value = '';
+      if (aviso) toast('Sesión cerrada.');
+    }
+
+    $('#form-login').addEventListener('submit', async (evento) => {
+      evento.preventDefault();
+      const boton = $('#login-boton');
+      const error = $('#login-error');
+      error.classList.add('hidden');
+      boton.disabled = true;
+      boton.textContent = 'Ingresando…';
+
+      try {
+        const datos = await pedir('/api/admin/login', {
+          method: 'POST',
+          body: JSON.stringify({ password: $('#login-clave').value }),
+        });
+        token = datos.token;
+        localStorage.setItem(CLAVE_TOKEN, token);
+        mostrarPanel();
+      } catch (exc) {
+        error.textContent = exc.message;
+        error.classList.remove('hidden');
+      } finally {
+        boton.disabled = false;
+        boton.textContent = 'Ingresar';
+      }
+    });
+
+    $('#boton-salir').addEventListener('click', () => salir());
+
+    /* --------------------------- Lista ----------------------------- */
+
+    async function cargarLista() {
+      const estado = $('#lista-estado');
+      const lista = $('#lista');
+      estado.classList.remove('hidden');
+      estado.textContent = 'Cargando tratamientos…';
+      lista.innerHTML = '';
+
+      try {
+        const tratamientos = await pedir('/api/tratamientos');
+        estado.classList.add('hidden');
+        if (!Array.isArray(tratamientos) || tratamientos.length === 0) {
+          estado.textContent = 'Todavía no hay tratamientos cargados. Usá "Agregar tratamiento".';
+          estado.classList.remove('hidden');
+          return;
+        }
+        lista.innerHTML = tratamientos.map(ficha).join('');
+      } catch (exc) {
+        estado.textContent = exc.message;
+        estado.classList.remove('hidden');
+      }
+    }
+
+    function listaATexto(items) {
+      return (Array.isArray(items) ? items : []).join('\n');
+    }
+
+    function ficha(t) {
+      const id = esc(t.id || '');
+      return `
+        <article class="ficha" data-id="${id}">
+          <div class="flex items-center justify-between gap-3 border-b border-black/5 pb-3">
+            <code class="rounded bg-arena px-2 py-1 text-xs text-carbon/75">${id}</code>
+            <button type="button" data-accion="eliminar" class="btn-ghost-peligro">Eliminar</button>
+          </div>
+
+          <div class="mt-4 grid gap-3">
+            <label class="campo">
+              <span>Nombre</span>
+              <input data-campo="nombre" maxlength="120" value="${esc(t.nombre)}">
+            </label>
+            <div class="grid gap-3 sm:grid-cols-2">
+              <label class="campo">
+                <span>Precio</span>
+                <input data-campo="precio_estimado" maxlength="40" value="${esc(t.precio_estimado)}">
+              </label>
+              <label class="campo">
+                <span>Duración</span>
+                <input data-campo="duracion" maxlength="80" value="${esc(t.duracion)}">
+              </label>
+            </div>
+            <label class="campo">
+              <span>Descripción</span>
+              <textarea data-campo="descripcion_corta" rows="3" maxlength="600">${esc(t.descripcion_corta)}</textarea>
+            </label>
+            <label class="campo">
+              <span>Beneficios (uno por línea)</span>
+              <textarea data-campo="beneficios" rows="4">${esc(listaATexto(t.beneficios))}</textarea>
+            </label>
+            <label class="campo">
+              <span>Contraindicaciones (una por línea)</span>
+              <textarea data-campo="contraindicaciones" rows="3">${esc(listaATexto(t.contraindicaciones))}</textarea>
+            </label>
+            <label class="campo">
+              <span>Cuidados post (uno por línea)</span>
+              <textarea data-campo="cuidados_post" rows="4">${esc(listaATexto(t.cuidados_post))}</textarea>
+            </label>
+            <label class="campo">
+              <span>Imagen (URL)</span>
+              <input data-campo="imagen_placeholder" maxlength="600" value="${esc(t.imagen_placeholder)}">
+            </label>
+          </div>
+
+          <div class="mt-4 flex items-center gap-3">
+            <button type="button" data-accion="guardar" class="btn btn-primario">Guardar cambios</button>
+            <span data-estado class="text-xs font-medium text-carbon/70"></span>
+          </div>
+        </article>`;
+    }
+
+    /** Lee los campos de una ficha y los arma como cuerpo del PUT. */
+    function camposDe(ficha) {
+      const datos = {};
+      ficha.querySelectorAll('[data-campo]').forEach((campo) => {
+        const nombre = campo.dataset.campo;
+        if (nombre === 'beneficios' || nombre === 'contraindicaciones' || nombre === 'cuidados_post') {
+          datos[nombre] = campo.value.split('\n').map((s) => s.trim()).filter(Boolean);
+        } else {
+          datos[nombre] = campo.value.trim();
+        }
+      });
+      return datos;
+    }
+
+    async function guardar(ficha) {
+      const boton = ficha.querySelector('[data-accion="guardar"]');
+      const estado = ficha.querySelector('[data-estado]');
+      boton.disabled = true;
+      estado.textContent = 'Guardando…';
+
+      try {
+        await pedir(`/api/tratamientos/${encodeURIComponent(ficha.dataset.id)}`, {
+          method: 'PUT',
+          body: JSON.stringify(camposDe(ficha)),
+        });
+        estado.textContent = 'Guardado ✓';
+        toast('Tratamiento actualizado. La web y la IA ya lo ven.');
+        setTimeout(() => cargarLista(), 700);
+      } catch (exc) {
+        estado.textContent = '';
+        toast(exc.message, 'error');
+      } finally {
+        boton.disabled = false;
+      }
+    }
+
+    async function eliminar(ficha) {
+      const nombre = ficha.querySelector('[data-campo="nombre"]').value;
+      if (!window.confirm(`¿Eliminar "${nombre}"? Se borra de la web y de la asistente.`)) return;
+
+      try {
+        await pedir(`/api/tratamientos/${encodeURIComponent(ficha.dataset.id)}`, { method: 'DELETE' });
+        toast('Tratamiento eliminado.');
+        await cargarLista();
+      } catch (exc) {
+        toast(exc.message, 'error');
+      }
+    }
+
+    // Delegación de eventos en la lista (las fichas se repintan completas)
+    $('#lista').addEventListener('click', (evento) => {
+      const boton = evento.target.closest('[data-accion]');
+      if (!boton) return;
+      const ficha = boton.closest('.ficha');
+      if (boton.dataset.accion === 'guardar') guardar(ficha);
+      if (boton.dataset.accion === 'eliminar') eliminar(ficha);
+    });
+
+    /* ---------------------------- Alta ----------------------------- */
+
+    $('#boton-nuevo').addEventListener('click', () => {
+      const form = $('#form-nuevo');
+      form.classList.toggle('hidden');
+      if (!form.classList.contains('hidden')) form.querySelector('input[name="nombre"]').focus();
+    });
+
+    $('#cancelar-nuevo').addEventListener('click', () => {
+      $('#form-nuevo').reset();
+      $('#form-nuevo').classList.add('hidden');
+    });
+
+    $('#form-nuevo').addEventListener('submit', async (evento) => {
+      evento.preventDefault();
+      const form = evento.currentTarget;
+      const datos = Object.fromEntries(new FormData(form).entries());
+
+      // Las listas llegan como texto con saltos de línea.
+      for (const clave of ['beneficios', 'contraindicaciones', 'cuidados_post']) {
+        datos[clave] = String(datos[clave] || '').split('\n').map((s) => s.trim()).filter(Boolean);
+      }
+      for (const clave of ['nombre', 'precio_estimado', 'duracion', 'descripcion_corta', 'imagen_placeholder']) {
+        datos[clave] = String(datos[clave] || '').trim();
+      }
+
+      const boton = $('#crear-boton');
+      boton.disabled = true;
+
+      try {
+        const creado = await pedir('/api/tratamientos', {
+          method: 'POST',
+          body: JSON.stringify(datos),
+        });
+        toast(`"${creado.nombre}" creado ✓`);
+        form.reset();
+        form.classList.add('hidden');
+        await cargarLista();
+      } catch (exc) {
+        toast(exc.message, 'error');
+      } finally {
+        boton.disabled = false;
+      }
+    });
+
+    /* --------------------------- Arranque -------------------------- */
+
+    if (token) {
+      mostrarPanel();
+    } else {
+      $('#pantalla-login').classList.remove('hidden');
+      $('#login-clave').focus();
+    }
+  </script>
+</body>
+</html>
