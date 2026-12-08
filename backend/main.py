@@ -1,7 +1,7 @@
 """
 Backend del gabinete de cosmetología
 =====================================
-FastAPI + Google Gemini (SDK `google-genai`, modelo gemini-2.5-flash)
+FastAPI + Google Gemini (SDK `google-genai`, modelo gemini-3.5-flash-lite)
 
 Endpoints
 ---------
@@ -65,7 +65,7 @@ logger = logging.getLogger("gabinete")
 GEMINI_API_KEY = (os.getenv("GEMINI_API_KEY") or "").strip()
 # Solo dígitos: wa.me no acepta '+', espacios ni guiones.
 WHATSAPP_NUMBER = re.sub(r"\D", "", os.getenv("WHATSAPP_NUMBER") or "")
-MODELO = "gemini-2.5-flash"
+MODELO = "gemini-3.5-flash-lite"
 # Los tratamientos se guardan junto al backend. En producción puede apuntarse
 # a un disco persistente (Render Disks / Railway Volume) con TRATAMIENTOS_PATH
 # para que las ediciones del panel sobrevivan a los deploys.
@@ -76,6 +76,15 @@ FRONTEND_DIR = BASE_DIR.parent / "frontend"
 # Clave del panel de administración (frontend/admin.html). Si está vacía,
 # los endpoints de escritura responden 503 en lugar de dejar la API abierta.
 ADMIN_PASSWORD = (os.getenv("ADMIN_PASSWORD") or "").strip()
+
+# Avisos de configuración: aparecen en los logs del arranque sea cual sea la
+# forma de levantar el server (uvicorn, python main.py o Render).
+if not GEMINI_API_KEY:
+    logger.warning("GEMINI_API_KEY no está configurada: /api/chat responderá 503.")
+if not WHATSAPP_NUMBER:
+    logger.warning("WHATSAPP_NUMBER no está configurada: no se generarán enlaces wa.me.")
+if not ADMIN_PASSWORD:
+    logger.warning("ADMIN_PASSWORD no está configurada: la escritura del panel responderá 503.")
 
 ORIGENES_DEFAULT = [
     "http://localhost:3000",
@@ -132,10 +141,44 @@ def armar_link_whatsapp(nombre_tratamiento: str) -> str:
 
 
 def construir_system_instruction() -> str:
-    catalogo = json.dumps(cargar_tratamientos(), ensure_ascii=False, indent=2)
-    enlaces = "\n".join(
-        f"  - {t['nombre']}: {armar_link_whatsapp(t['nombre'])}" for t in cargar_tratamientos()
-    )
+    tratamientos = cargar_tratamientos()
+    catalogo = json.dumps(tratamientos, ensure_ascii=False, indent=2)
+
+    # Sin número configurado NO se generan enlaces wa.me: preferimos que la IA
+    # no incluya un link roto a que invente un número.
+    if WHATSAPP_NUMBER:
+        enlaces = "\n".join(
+            f"  - {t['nombre']}: {armar_link_whatsapp(t['nombre'])}" for t in tratamientos
+        )
+        bloque_reserva = f"""\
+## Reserva de turnos (REGLA CLAVE)
+Incluí el enlace de WhatsApp en tu respuesta cuando el usuario: (a) quiera sacar o reservar
+un turno, (b) pregunte por disponibilidad u horarios, o (c) confirme su interés en un
+tratamiento del que estuvieron hablando.
+
+Formato exacto del enlace en Markdown:
+[Reservar turno por WhatsApp](https://wa.me/{WHATSAPP_NUMBER}?text=Hola!%20Vengo%20de%20la%20web%20y%20me%20gustar%C3%ADa%20coordinar%20un%20turno%20para%20{{Nombre_del_Tratamiento}})
+
+Reemplazá {{Nombre_del_Tratamiento}} por el nombre EXACTO del tratamiento codificado para URL
+(espacios -> %20, á -> %C3%A1, é -> %C3%A9, í -> %C3%AD, ó -> %C3%B3, ú -> %C3%BA, ñ -> %C3%B1).
+
+Enlaces ya listos (usá el que corresponda y no los modifiques):
+{enlaces}
+
+Reglas del enlace:
+- Colocalo como último renglón de la respuesta, sin texto después.
+- Si todavía no eligieron tratamiento, usá el template genérico recién indicado.
+- No inventes números de teléfono ni links de redes sociales: el único canal de contacto es
+  el enlace de WhatsApp de arriba.
+- No pedas datos personales (nombre, teléfono, DNI) en el chat: la reserva se hace dentro
+  de WhatsApp."""
+    else:
+        bloque_reserva = """\
+## Reserva de turnos
+- NO incluyas enlaces wa.me ni números de teléfono: el número de WhatsApp del gabinete no
+  está configurado todavía.
+- Si piden turno o disponibilidad, avisá amablemente que la reserva se coordina por WhatsApp
+  desde el sitio web y ofrecé ayudarlos con cualquier otra consulta."""
 
     return f"""\
 Sos la asistente virtual de VT Cosmetología y Masajes, el gabinete de cosmetología y
@@ -181,27 +224,7 @@ la ficha, aclaralo con honestidad y ofrecé confirmarlo con el equipo por WhatsA
 - Informá las contraindicaciones tal como están escritas en la ficha, sin ampliarlas ni
   interpretarlas.
 
-## Reserva de turnos (REGLA CLAVE)
-Incluí el enlace de WhatsApp en tu respuesta cuando el usuario: (a) quiera sacar o reservar
-un turno, (b) pregunte por disponibilidad u horarios, o (c) confirme su interés en un
-tratamiento del que estuvieron hablando.
-
-Formato exacto del enlace en Markdown:
-[Reservar turno por WhatsApp](https://wa.me/{WHATSAPP_NUMBER}?text=Hola!%20Vengo%20de%20la%20web%20y%20me%20gustar%C3%ADa%20coordinar%20un%20turno%20para%20{{Nombre_del_Tratamiento}})
-
-Reemplazá {{Nombre_del_Tratamiento}} por el nombre EXACTO del tratamiento codificado para URL
-(espacios -> %20, á -> %C3%A1, é -> %C3%A9, í -> %C3%AD, ó -> %C3%B3, ú -> %C3%BA, ñ -> %C3%B1).
-
-Enlaces ya listos (usá el que corresponda y no los modifiques):
-{enlaces}
-
-Reglas del enlace:
-- Colocalo como último renglón de la respuesta, sin texto después.
-- Si todavía no eligieron tratamiento, usá el template genérico recién indicado.
-- No inventes números de teléfono ni links de redes sociales: el único canal de contacto es
-  el enlace de WhatsApp de arriba.
-- No pedas datos personales (nombre, teléfono, DNI) en el chat: la reserva se hace dentro
-  de WhatsApp."""
+{bloque_reserva}"""
 
 
 # ---------------------------------------------------------------------------
@@ -255,7 +278,12 @@ def obtener_cliente() -> genai.Client:
             detail="Falta GEMINI_API_KEY en el archivo .env del backend.",
         )
     if _cliente_gemini is None:
-        _cliente_gemini = genai.Client(api_key=GEMINI_API_KEY)
+        # Timeout de 45 s (HttpOptions.timeout va en milisegundos): evita que un
+        # request se cuelgue y Render/Railway corten la conexión sin respuesta.
+        _cliente_gemini = genai.Client(
+            api_key=GEMINI_API_KEY,
+            http_options=types.HttpOptions(timeout=45_000),
+        )
     return _cliente_gemini
 
 
@@ -314,12 +342,17 @@ def chat(peticion: PeticionChat) -> dict:
                 max_output_tokens=1200,
             ),
         )
-    except Exception:  # noqa: BLE001 - queremos atrapar cualquier fallo del SDK
+    except Exception as exc:  # noqa: BLE001 - queremos atrapar cualquier fallo del SDK
         logger.exception("Error al consultar Gemini")
+        es_timeout = isinstance(exc, TimeoutError) or "timeout" in str(exc).lower()
         raise HTTPException(
             status_code=502,
-            detail="No se pudo obtener una respuesta del asistente. Probá de nuevo en unos segundos.",
-        )
+            detail=(
+                "El asistente tardó demasiado en responder. Probá de nuevo."
+                if es_timeout
+                else "No se pudo obtener una respuesta del asistente. Probá de nuevo en unos segundos."
+            ),
+        ) from exc
 
     texto = (respuesta.text or "").strip()
     if not texto:
@@ -526,8 +559,4 @@ else:
 if __name__ == "__main__":
     import uvicorn
 
-    if not GEMINI_API_KEY:
-        logger.warning("GEMINI_API_KEY no está configurada: /api/chat responderá 503.")
-    if not WHATSAPP_NUMBER:
-        logger.warning("WHATSAPP_NUMBER no está configurada: los enlaces saldrán incompletos.")
     uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=True)

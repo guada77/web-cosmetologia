@@ -226,6 +226,11 @@
           <label class="campo sm:col-span-2">
             <span>Imagen (URL)</span>
             <input name="imagen_placeholder" maxlength="600" placeholder="https://…">
+            <div data-preview class="mt-2 hidden overflow-hidden rounded-xl border border-black/5 bg-hueso">
+              <img data-preview-img alt="Vista previa de la foto del tratamiento"
+                   class="h-32 w-full object-cover"
+                   onerror="this.closest('[data-preview]').classList.add('hidden')">
+            </div>
           </label>
         </div>
         <div class="flex flex-wrap gap-2">
@@ -371,6 +376,22 @@
       return (Array.isArray(items) ? items : []).join('\n');
     }
 
+    /** Muestra la vista previa de la imagen mientras se escribe la URL. */
+    function actualizarPreview(input) {
+      const url = input.value.trim();
+      const caja = input.parentElement.querySelector('[data-preview]');
+      if (!caja) return;
+      const img = caja.querySelector('[data-preview-img]');
+      if (!url) {
+        caja.classList.add('hidden');
+        return;
+      }
+      caja.classList.remove('hidden');
+      img.onload = () => caja.classList.remove('hidden');
+      img.onerror = () => caja.classList.add('hidden');
+      if (img.getAttribute('src') !== url) img.src = url;
+    }
+
     function ficha(t) {
       const id = esc(t.id || '');
       return `
@@ -413,7 +434,13 @@
             </label>
             <label class="campo">
               <span>Imagen (URL)</span>
-              <input data-campo="imagen_placeholder" maxlength="600" value="${esc(t.imagen_placeholder)}">
+              <input data-campo="imagen_placeholder" maxlength="600" value="${esc(t.imagen_placeholder)}"
+                     placeholder="https://…">
+              <div data-preview class="mt-2 overflow-hidden rounded-xl border border-black/5 bg-hueso${t.imagen_placeholder ? '' : ' hidden'}">
+                <img data-preview-img src="${esc(t.imagen_placeholder)}" alt="Vista previa de la foto del tratamiento"
+                     class="h-32 w-full object-cover"
+                     onerror="this.closest('[data-preview]').classList.add('hidden')">
+              </div>
             </label>
           </div>
 
@@ -480,6 +507,14 @@
       const ficha = boton.closest('.ficha');
       if (boton.dataset.accion === 'guardar') guardar(ficha);
       if (boton.dataset.accion === 'eliminar') eliminar(ficha);
+    });
+
+    // Vista previa de la imagen al escribir la URL (lista y formulario de alta)
+    $('#lista').addEventListener('input', (evento) => {
+      if (evento.target.matches('[data-campo="imagen_placeholder"]')) actualizarPreview(evento.target);
+    });
+    $('#form-nuevo').addEventListener('input', (evento) => {
+      if (evento.target.matches('[name="imagen_placeholder"]')) actualizarPreview(evento.target);
     });
 
     /* ---------------------------- Alta ----------------------------- */

@@ -21,7 +21,7 @@ Navegador ──► FastAPI (un dominio, un puerto)
 
 - La web y la IA leen `tratamientos.json` **en cada request**: un cambio hecho
   desde el panel se refleja al instante en ambos.
-- El asistente usa Google Gemini (`gemini-2.5-flash`) y deriva a WhatsApp.
+- El asistente usa Google Gemini (`gemini-3.5-flash-lite`) y deriva a WhatsApp.
 
 ## 2. Requisitos
 
